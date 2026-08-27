@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>open.yt.play</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <img class="brand" src="icons/icons8-sun-120.png" alt="Spotify" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg'">
+  <label class="search" aria-label="Search songs and artists">
+    <img src="icons/icons8-search.svg" alt="Search">
+    <input id="search-input" type="search" placeholder="Search songs, artists or albums" autocomplete="off">
+  </label>
+  <div class="top-spacer"></div>
+  <div class="top-link">Developed By: Shan</div>
+</header>
+
+<main class="main">
+  <aside class="sidebar">
+    <div class="library-head"><span>Recently Played</span><button id="clear-recent" aria-label="Clear recently played" title="Clear recently played">×</button></div>
+    <div id="recent-list" class="recent-list">
+      <div class="recent-empty">Your recently played songs will appear here.</div>
+    </div>
+  </aside>
+
+  <section class="content" id="content">
+    <div class="hero">
+      <div class="hero-kicker">Your music hub</div>
+      <h1>Good music. No clutter.</h1>
+      <p>Explore your collection by popularity, category, or artist. Everything important is one click away.</p>
+    </div>
+    <div class="sections" id="sections"></div>
+  </section>
+</main>
+
+<footer class="mini-player" id="mini-player">
+  <div class="mp-info" id="mp-info" style="visibility: hidden;">
+    <img id="mp-cover" src="" alt="">
+    <div class="mp-text">
+      <div id="mp-title" class="mp-title">Song</div>
+      <div id="mp-artist" class="mp-artist">Artist</div>
+    </div>
+  </div>
+  <div class="mp-controls">
+    <button id="mp-prev" aria-label="Previous" disabled>⏮</button>
+    <button class="play" id="mp-play" aria-label="Play/Pause" disabled>▶</button>
+    <button id="mp-next" aria-label="Next" disabled>⏭</button>
+  </div>
+  <div class="mp-right">
+    <button id="mp-expand" aria-label="Expand Player" title="Expand Video Player" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+    </button>
+  </div>
+</footer>
+</div>
+
+<div class="player-overlay" id="player-overlay">
+  <div class="player-modal">
+    <button class="player-close" id="close-btn" aria-label="Close">✕</button>
+    <div class="video"><div id="yt-player"></div></div>
+    <div class="modal-info"><h2 id="modal-title">Song</h2><p id="modal-artist">Artist</p><a id="youtube-link" class="youtube-link hidden" target="_blank" rel="noopener noreferrer">Open this song on YouTube ↗</a></div>
+    <div class="modal-controls">
+      <button id="modal-prev" aria-label="Previous">⏮</button>
+      <button class="play" id="modal-play" aria-label="Play/Pause">▶</button>
+      <button id="modal-next" aria-label="Next">⏭</button>
+      <input id="modal-volume" type="range" min="0" max="100" value="100" aria-label="Volume">
+    </div>
+  </div>
+</div>
+<script src="Data.js"></script>
+<script src="script.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
